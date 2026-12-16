@@ -34,7 +34,7 @@
 </style>
 </head>
 <body>
-<!-- 슬라이드 순서: PPT 1~5장 → 퀸 자료 3장 → 경품 추첨 -->
+<!-- 슬라이드 순서: PPT 1~5장 → 퀸 자료 3장 → 경품 추첨 → 것모닝 경품추첨 결과 -->
 <section class="slide" data-k="img"><img src="img/s1.jpg" alt="Dream Us Christmas Party"></section>
 <section class="slide" data-k="video"><video src="video/dream-us-2026.mp4" playsinline preload="auto"></video><div id="tap"><b>▶ 눌러서 재생</b></div></section>
 <section class="slide" data-k="img"><img src="img/s3.jpg" alt="명란버섯솥밥" loading="lazy"></section>
@@ -44,6 +44,7 @@
 <section class="slide" data-k="img"><img src="img/q2.jpg" alt="퀸 Ti 특장점 ② 기술" loading="lazy"></section>
 <section class="slide" data-k="img"><img src="img/q3.jpg" alt="퀸 Ti 세트 구성과 가격" loading="lazy"></section>
 <section class="slide" data-k="draw"><iframe data-src="draw/index.html?k=xmas&title=Dream%20Us%20Christmas%20Party" allow="autoplay; fullscreen" title="경품 추첨"></iframe></section>
+<section class="slide" data-k="img"><img src="img/gm-result.jpg" alt="것모닝 경품추첨 결과" loading="lazy"></section>
 
 <div id="ui">
   <button id="bPrev">◀ 이전</button><button id="bNext">다음 ▶</button>
@@ -104,7 +105,7 @@ function key(k, e) {
 }
 addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) key(e.key, e); });
 // 추첨 페이지 안에서 누른 ← → 는 여기로 넘어옴
-addEventListener('message', (e) => { if (e.data?.deckKey && e.source === slides.at(-1).querySelector('iframe').contentWindow) key(e.data.deckKey); });
+addEventListener('message', (e) => { if (e.data?.deckKey && e.source === document.querySelector('iframe').contentWindow) key(e.data.deckKey); });
 $('#bNext').onclick = next; $('#bPrev').onclick = prev; $('#bFull').onclick = full;
 $('#dots').innerHTML = slides.map(() => '<i></i>').join('');
 document.querySelectorAll('#dots i').forEach((d, k) => (d.onclick = () => show(k)));
