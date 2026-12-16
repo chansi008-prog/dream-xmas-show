@@ -27,6 +27,12 @@
   .sp { flex: 1; }
   #help { color: rgba(255,255,255,.55); font-size: 12px; }
   html:not(.ui), html:not(.ui) * { cursor: none; }
+  /* 추첨 화면: 오른쪽 경품 판을 가리지 않게 왼쪽에만, 버튼은 크게 */
+  html.onDraw #ui { right: 27vw; background: none; opacity: .55; pointer-events: auto; }   /* 추첨 화면에서는 늘 보이게 (흐리게) */
+  html.onDraw.ui #ui, html.onDraw #ui:hover { opacity: 1; }
+  html.onDraw #ui * { cursor: pointer !important; }
+  html.onDraw #help, html.onDraw #bFull { display: none; }
+  html.onDraw #ui button { font-size: 17px; padding: 9px 20px; background: rgba(5,11,36,.7); border-color: rgba(217,169,63,.7); color: #f6d47a; }
   /* 영상 페이지: 처음 한 번 '눌러서 재생' (브라우저가 소리 있는 자동 재생을 막을 때) */
   #tap { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: #fff; font-size: 28px; background: rgba(0,0,0,.35); cursor: pointer; }
   #tap.on { display: flex; }
@@ -71,6 +77,7 @@ function show(i) {
   }
   at = i;
   const s = slides[i];
+  document.documentElement.classList.toggle('onDraw', s.dataset.k === 'draw');
   s.classList.add('on');
   if (s.dataset.k === 'video') playVideo();
   if (s.dataset.k === 'draw') {
@@ -105,14 +112,19 @@ function key(k, e) {
 }
 addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) key(e.key, e); });
 // 추첨 페이지 안에서 누른 ← → 는 여기로 넘어옴
-addEventListener('message', (e) => { if (e.data?.deckKey && e.source === document.querySelector('iframe').contentWindow) key(e.data.deckKey); });
+addEventListener('message', (e) => {
+  if (e.source !== document.querySelector('iframe').contentWindow) return;
+  if (e.data?.deckKey) key(e.data.deckKey);
+  if (e.data?.deckMove) showUI();
+});
 $('#bNext').onclick = next; $('#bPrev').onclick = prev; $('#bFull').onclick = full;
 $('#dots').innerHTML = slides.map(() => '<i></i>').join('');
 document.querySelectorAll('#dots i').forEach((d, k) => (d.onclick = () => show(k)));
 
 // 마우스를 움직이면 아래 막대가 잠깐 보임
 let uiT = 0;
-addEventListener('mousemove', () => { document.documentElement.classList.add('ui'); clearTimeout(uiT); uiT = setTimeout(() => document.documentElement.classList.remove('ui'), 2500); });
+function showUI() { document.documentElement.classList.add('ui'); clearTimeout(uiT); uiT = setTimeout(() => document.documentElement.classList.remove('ui'), 2500); }
+addEventListener('mousemove', showUI);
 
 show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
